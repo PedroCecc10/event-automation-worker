@@ -1,0 +1,23 @@
+name = "event-automation-worker"
+main = "src/index.js"
+compatibility_date = "2026-01-15"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "event-automation"
+database_id = "00000000-0000-0000-0000-000000000000" # replace with the id from `wrangler d1 create`
+
+[vars]
+MODE = "shadow"                                   # forward | shadow | live
+LIVE_EVENT_IDS = ""                               # events that run live whatever MODE says
+EXCLUDED_EVENT_IDS = ""                           # events that are never registered automatically
+PUBLIC_BASE_URL = "https://events.example.com"    # where this worker is reachable, used in calendar links
+MEETING_API_BASE = "https://meetings.example.com/v1"
+CRM_API_BASE = "https://crm.example.com/v1"
+EMAIL_API_BASE = "https://email.example.com/v1"
+
+# Secrets are not kept in this file. Set each one with `npx wrangler secret put NAME`:
+#   WEBHOOK_KEY, ADMIN_KEY, LEGACY_HOOK_URL, MEETING_API_TOKEN, CRM_API_TOKEN, EMAIL_API_TOKEN
